@@ -86,6 +86,17 @@ build_engine() {
         clean_env git -C "${dxvk}" checkout --quiet "${DXVK_COMMIT}"
         clean_env git -C "${dxvk}" submodule update --init --recursive --quiet
     fi
+    # CMake applies Patches/dxvk-ios.patch only when the tree carries none of it. When the patch file changes, put
+    # the checkout back to the pinned commit and apply the new version, so CMake's reverse-check finds it applied.
+    local patch="${SRC}/Patches/dxvk-ios.patch" stamp="${WORK}/dxvk-ios.patch.applied"
+    local want
+    want="$(shasum -a 256 "${patch}" | cut -d' ' -f1)"
+    if [[ "$(cat "${stamp}" 2>/dev/null || true)" != "${want}" ]]; then
+        echo "==> Applying Patches/dxvk-ios.patch (${want:0:12}) to the DXVK checkout"
+        clean_env git -C "${dxvk}" checkout --quiet -- .
+        clean_env git -C "${dxvk}" apply "${patch}"
+        echo "${want}" > "${stamp}"
+    fi
 
     # The ios-vulkan preset reads Vulkan headers and the static MoltenVK from $VULKAN_SDK; the pinned MoltenVK
     # release (fetch-moltenvk.sh) carries both, so a small stand-in tree replaces the LunarG SDK.
