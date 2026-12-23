@@ -8,3 +8,4 @@
   engine binary, DXVK/SDL3/OpenAL dylibs and MoltenVK.framework; no game assets (they come from the user's own copy via Files);
   (4) archive through the bridge, sign through SigningAgent (`testflight.py`), hand over the signed archive.
   ⚠️ Blocked: the MacBook has only 16 GB free (99 % full) and lacks ninja, meson, glslang, vcpkg, MoltenVK; see user-needed.md.
+- [ ] Delete Xcode DeviceSupport folders on the MacBook (user chose "DeviceSupport only", 2026-12-23) to free space for the iOS build.
