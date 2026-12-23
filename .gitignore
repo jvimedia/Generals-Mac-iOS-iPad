@@ -10,6 +10,8 @@
 *.user
 *.ncb
 /build*
+# iOS build-number ledger (IOS-SIGNING.md 4b); /build* matches it on case-insensitive file systems
+!/BUILD_NUMBER
 nbproject/
 project/
 doxygen/

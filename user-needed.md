@@ -1,4 +1,3 @@
 # user-needed
 
 - Tap Allow in Telegram (🔐 Approvals) when the SigningAgent asks to sign **GeneralsXZH 1.04 (10)** `de.jvim.generalszh` (resign for a manual upload). The first request, job 998edfc1 on 2026-12-23 ~11:50, ended "you did not approve", so the signed .xcarchive could not be handed out. Reply "sign it again" and the bot runs `testflight.py --signed-archive-only` on the archive that is already built. Blocks todo item "Signed .xcarchive of the iOS app".
-- Optional: tap Allow on the pending edit that switches the old xcodegen spec `ios/project.yml` / `ios/Stub/Info.plist` to `de.jvim.generalszh` + team UW3RU82G9M with `$(CURRENT_PROJECT_VERSION)`, and adds `BUILD_NUMBER`. The new root `GeneralsXZH.xcodeproj` already uses the right bundle ID. Later builds above 10 need the version variable in Info.plist.
