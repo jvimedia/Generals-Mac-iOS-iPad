@@ -1,6 +1,6 @@
 # todo
 
-- [ ] **Signed `.xcarchive` of the iOS app (de.jvim.generalszh, team UW3RU82G9M)**, requested 2026-12-23. First build of this app,
+- [ ] **Signed `.xcarchive` of the iOS app (de.jvim.generalszh, team UW3RU82G9M)**, requested 2026-12-23. First build of this app, — ⚠️ still blocked (re-checked 2026-12-23): MacBook 14 GB free, ninja/meson/glslang/vcpkg/MoltenVK missing (setup-mac-toolchain.sh not run yet), mini offline; see user-needed.md
   so the deliverable is a signed archive for manual App Store Connect upload (IOS-SIGNING.md §4a "First build of every new app").
   Steps: (1) bundle id/team/version variables in `ios/project.yml` + `ios/Stub/Info.plist`, `BUILD_NUMBER` ledger;
   (2) toolchain on the MacBook (`scripts/build/ios/setup-mac-toolchain.sh`); (3) committed `ios/GeneralsXZH.xcodeproj`
